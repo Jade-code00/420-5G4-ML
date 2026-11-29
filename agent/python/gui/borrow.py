@@ -1,4 +1,5 @@
 import customtkinter as ctk
+from tkinter import messagebox
 
 class BorrowManagementScreen(ctk.CTkFrame):
 
@@ -34,12 +35,16 @@ class BorrowManagementScreen(ctk.CTkFrame):
             text="Emprunter"
         )
         self.borrow_button.pack(pady=10)
+        self.borrow_button.configure(command=self.borrow_book)
 
         self.return_button = ctk.CTkButton(
             self,
             text="Retourner un livre"
         )
         self.return_button.pack(pady=5)
+        self.return_button.configure(
+            command=self.return_book
+        )
 
         self.back_button = ctk.CTkButton(
             self,
@@ -47,6 +52,44 @@ class BorrowManagementScreen(ctk.CTkFrame):
             command=self.back_to_main
         )
         self.back_button.pack(pady=10)
+        
+    def borrow_book(self):
+        isbn = self.isbn_entry.get()
+        user_id = self.user_entry.get()
+
+        success = self.parent.library.checkOutBook(
+            isbn,
+            user_id
+        )
+
+        if success:
+            messagebox.showinfo(
+                "Succès",
+                "Livre emprunté"
+            )
+        else:
+            messagebox.showerror(
+                "Erreur",
+                "Emprunt impossible"
+            )
+            
+    def return_book(self):
+        isbn = self.isbn_entry.get()
+
+        success = self.parent.library.returnBook(
+            isbn
+        )
+
+        if success:
+            messagebox.showinfo(
+                "Succès",
+                "Livre retourné"
+            )
+        else:
+            messagebox.showerror(
+                "Erreur",
+                "Retour impossible"
+            )
 
     def back_to_main(self):
         self.destroy()

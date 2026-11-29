@@ -1,4 +1,6 @@
 import customtkinter as ctk
+import library_module
+from tkinter import messagebox
 from typing import Any
 
 class UserManagementScreen(ctk.CTkFrame):
@@ -32,8 +34,32 @@ class UserManagementScreen(ctk.CTkFrame):
         self.back_button.pack(pady=5)
     
     def add_user(self):
-        # Placeholder pour l'ajout d'un utilisateur
-        pass
+        nom = self.name_entry.get()
+        user_id = self.id_entry.get()
+
+        if not nom or not user_id:
+            messagebox.showerror(
+                "Erreur",
+                "Tous les champs sont obligatoires"
+            )
+            return
+
+        user = library_module.User(
+            nom,
+            user_id
+        )
+
+        self.parent.library.addUser(user)
+
+        messagebox.showinfo(
+            "Succès",
+            "Utilisateur ajouté avec succès"
+        )
+
+        print(
+            "Nombre utilisateurs :",
+            len(self.parent.library.getAllUsers())
+        )
         
     def back_to_main(self):
         self.destroy()

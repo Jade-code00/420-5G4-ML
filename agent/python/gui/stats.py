@@ -20,10 +20,20 @@ class StatisticsScreen(ctk.CTkFrame):
         )
 
         self.stats_label.pack(pady=10)
+        
+        total = self.parent.library.getTotalBooks()
+        available = self.parent.library.getAvailableBookCount()
+        borrowed = self.parent.library.getCheckedOutBookCount()
+        
+        stats_text = (
+            f"Total des livres : {total}\n\n"
+            f"Livres disponibles : {available}\n\n"
+            f"Livres empruntés : {borrowed}"
+        )
 
         self.stats_label.insert(
             "1.0",
-            "Les statistiques apparaîtront ici."
+            stats_text
         )
 
         self.back_button = ctk.CTkButton(

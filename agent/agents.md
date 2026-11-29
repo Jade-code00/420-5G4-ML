@@ -271,7 +271,7 @@ agent/
 - [x] Développement des écrans secondaires
 - [x] Navigation entre les écrans
 - [x] Configuration de pybind11
-- [ ] Création des bindings C++
+- [x] Création des bindings C++
 - [ ] Intégration C++ / Python
 - [ ] Tests
 - [ ] Documentation finale
