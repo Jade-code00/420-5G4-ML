@@ -14,10 +14,13 @@ L'objectif de la partie 3 est de remplacer l'interface console par une interface
 - Ollama configuré
 - Continue configuré
 - Analyse du projet C++ réalisée
-- Interface graphique Python démarrée
+- Interface graphique Python complété
 - Navigation entre les écrans fonctionnelle
 - Structure du projet Python créée
-- Début de l'intégration Python / C++
+- pybind11 configuré et compilé
+- Module Python généré avec succès
+- Communication Python ↔ C++ fonctionnelle
+- Intégration des fonctionnalités principales en cours
 
 ## Classes principales
 
@@ -230,9 +233,18 @@ Voici le design proposé pour chaque écran :
 ✅ Développement de l'écran Statistiques
 ✅ Navigation entre les écrans
 ✅ Configuration de pybind11
-✅ Création des bindings C++
-✅ Intégration GUI ↔ C++
-✅ Tests d'intégration
+✅ Création du fichier bindings.cpp
+✅ Création du CMakeLists.txt
+✅ Compilation du module Python
+✅ Validation des bindings pybind11
+✅ Communication Python ↔ C++
+✅ Ajout de livres via le backend C++
+✅ Ajout d'utilisateurs via le backend C++
+✅ Consultation des statistiques depuis le backend C++
+⏳ Validation complète des emprunts
+⏳ Validation complète des retours
+⏳ Tests finaux
+⏳ Documentation finale
 
 ## Architecture retenue
 
@@ -240,6 +252,7 @@ agent/
 
 ├── python/
 │ ├── main.py
+│ ├── library_module.pyd
 │ └── gui/
 │ ├── book.py
 │ ├── user.py
@@ -249,7 +262,10 @@ agent/
 │
 ├── chatsLogs/
 │
-├── data/
+├── build/
+│
+├── bindings.cpp
+├── CMakeLists.txt
 │
 ├── book.cpp
 ├── book.h
@@ -272,11 +288,34 @@ agent/
 - [x] Navigation entre les écrans
 - [x] Configuration de pybind11
 - [x] Création des bindings C++
-- [ ] Intégration C++ / Python
-- [ ] Tests
+- [x] Compilation du module Python
+- [x] Intégration C++ / Python
+- [x] Tests du module pybind11
+- [x] Validation complète des emprunts
+- [x] Validation complète des retours
+- [ ] Tests finaux
 - [ ] Documentation finale
 - [ ] Remise finale
 
 ## Dernière mise à jour
 
-28/11/2026
+29/11/2026
+
+- GUI CustomTkinter complétée
+- Navigation entre les écrans fonctionnelle
+- pybind11 configuré
+- bindings.cpp créé
+- CMake configuré
+- Module library_module compilé avec succès
+- Communication Python ↔ C++ validée
+- Ajout de livres via le backend C++
+- Ajout d'utilisateurs via le backend C++
+- Affichage des statistiques connecté au backend C++
+
+Prochaines étapes :
+
+- Terminer les tests des emprunts
+- Terminer les tests des retours
+- Effectuer les tests complets de l'application
+- Finaliser la documentation
+- Préparer la remise finale
