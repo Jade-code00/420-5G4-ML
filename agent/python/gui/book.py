@@ -1,6 +1,8 @@
 import customtkinter as ctk
 import tkinter as tk
+import library_module
 from tkinter import ttk
+from tkinter import messagebox
 
 class BookManagementScreen(ctk.CTkFrame):
     def __init__(self, parent, *args, **kwargs):
@@ -38,9 +40,35 @@ class BookManagementScreen(ctk.CTkFrame):
         self.back_button.pack(pady=5)
     
     def add_book(self):
-        # Placeholder pour l'ajout d'un livre
-        pass
-        
+        titre = self.title_entry.get()
+        auteur = self.author_entry.get()
+        isbn = self.isbn_entry.get()
+
+        if not titre or not auteur or not isbn:
+            messagebox.showerror(
+                "Erreur",
+                "Tous les champs sont obligatoires"
+            )
+            return
+
+        livre = library_module.Book(
+            titre,
+            auteur,
+            isbn
+        )
+
+        self.parent.library.addBook(livre)
+
+        messagebox.showinfo(
+            "Succès",
+            "Livre ajouté avec succès"
+        )
+
+        print(
+            "Nombre de livres :",
+            self.parent.library.getTotalBooks()
+        )
+            
     def back_to_main(self):
         self.destroy()
         self.parent.main_frame.pack(

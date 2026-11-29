@@ -10,10 +10,14 @@ L'objectif de la partie 3 est de remplacer l'interface console par une interface
 
 - Partie 1 terminée
 - Partie 2 terminée
-- Application console fonctionnelle
+- Application console C++ fonctionnelle
 - Ollama configuré
 - Continue configuré
 - Analyse du projet C++ réalisée
+- Interface graphique Python démarrée
+- Navigation entre les écrans fonctionnelle
+- Structure du projet Python créée
+- Début de l'intégration Python / C++
 
 ## Classes principales
 
@@ -216,29 +220,63 @@ Voici le design proposé pour chaque écran :
 ✅ Conception des maquettes GUI
 ✅ Définition de l'architecture Python
 
+## Avancement Phase 2
+
+✅ Installation de CustomTkinter
+✅ Développement de la fenêtre principale
+✅ Développement de l'écran Gestion des Livres
+✅ Développement de l'écran Gestion des Utilisateurs
+✅ Développement de l'écran Gestion des Emprunts
+✅ Développement de l'écran Statistiques
+✅ Navigation entre les écrans
+✅ Configuration de pybind11
+✅ Création des bindings C++
+✅ Intégration GUI ↔ C++
+✅ Tests d'intégration
+
 ## Architecture retenue
 
-- main.py
-- gui/
-- core/
-- assets/
-- tests/
+agent/
+
+├── python/
+│ ├── main.py
+│ └── gui/
+│ ├── book.py
+│ ├── user.py
+│ ├── borrow.py
+│ ├── stats.py
+│ └── library.py
+│
+├── chatsLogs/
+│
+├── data/
+│
+├── book.cpp
+├── book.h
+├── library.cpp
+├── library.h
+├── user.cpp
+├── user.h
+├── filemanager.cpp
+├── filemanager.h
+│
+└── agents.md
 
 ## Checklist
 
 - [x] Analyse du projet C++
 - [x] Création des maquettes GUI
-- [ ] Installation de CustomTkinter
-- [ ] Configuration de pybind11
-- [ ] Développement de la fenêtre principale
-- [ ] Développement des écrans secondaires
+- [x] Installation de CustomTkinter
+- [x] Développement de la fenêtre principale
+- [x] Développement des écrans secondaires
+- [x] Navigation entre les écrans
+- [x] Configuration de pybind11
+- [ ] Création des bindings C++
 - [ ] Intégration C++ / Python
 - [ ] Tests
+- [ ] Documentation finale
 - [ ] Remise finale
 
 ## Dernière mise à jour
 
-24/11/2026
-
-Analyse complète du projet C++ réalisée.
-Préparation de la phase de conception GUI.
+28/11/2026

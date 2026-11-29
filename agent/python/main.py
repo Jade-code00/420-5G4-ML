@@ -1,5 +1,6 @@
 import customtkinter as ctk
 import sys
+import library_module
 from gui.book import BookManagementScreen
 from gui.user import UserManagementScreen
 from gui.borrow import BorrowManagementScreen
@@ -8,6 +9,7 @@ from gui.stats import StatisticsScreen
 class LibrarySystem(ctk.CTk):
     def __init__(self):
         super().__init__()
+        self.library = library_module.Library()
         self.title("Système de Gestion de Bibliothèque")
         self.geometry("600x400")
         
