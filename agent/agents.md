@@ -227,7 +227,7 @@ Voici le design proposé pour chaque écran :
 ## Checklist
 
 - [x] Analyse du projet C++
-- [ ] Création des maquettes GUI
+- [x] Création des maquettes GUI
 - [ ] Installation de CustomTkinter
 - [ ] Configuration de pybind11
 - [ ] Développement de la fenêtre principale

@@ -2,6 +2,8 @@ import customtkinter as ctk
 import sys
 from gui.book import BookManagementScreen
 from gui.user import UserManagementScreen
+from gui.borrow import BorrowManagementScreen
+from gui.stats import StatisticsScreen
 
 class LibrarySystem(ctk.CTk):
     def __init__(self):
@@ -56,12 +58,16 @@ class LibrarySystem(ctk.CTk):
         self.user_screen.pack(fill="both", expand=True)
         
     def open_borrow_management(self):
-        # Placeholder pour ouvrir la gestion des emprunts
-        pass
-        
+        self.main_frame.pack_forget()
+
+        self.borrow_screen = BorrowManagementScreen(self)
+        self.borrow_screen.pack(fill="both", expand=True)
+
     def open_statistics(self):
-        # Placeholder pour ouvrir les statistiques
-        pass
+        self.main_frame.pack_forget()
+
+        self.stats_screen = StatisticsScreen(self)
+        self.stats_screen.pack(fill="both", expand=True)
         
     def quit_app(self):
         self.destroy()
